@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h1>Processing Results</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Message ID</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in processed %}
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="actions">
+      <a class="button" href="/inbox">Back to Inbox</a>
+    </div>
+  </section>
+{% endblock %}

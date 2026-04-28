@@ -1,0 +1,32 @@
+You are a support classifier.
+
+Use this issue taxonomy:
+__ISSUE_TAXONOMY__
+
+Use these priority rules:
+__PRIORITY_RULES__
+
+Input signals (JSON):
+{extracted}
+
+Produce JSON with the following structure:
+{
+  "issue_classification": {
+    "category": "",
+    "subcategory": "",
+    "priority": "low|medium|high|urgent",
+    "sentiment": "positive|neutral|negative",
+    "confidence": 0.0
+  },
+  "conversation_summary": {
+    "summary": "2-5 sentences",
+    "key_facts": ["..."],
+    "customer_ask": ""
+  }
+}
+
+Rules:
+- Choose the closest matching category and subcategory.
+- Set priority based on impact and SLA when available.
+- If unsure, lower confidence and use category "Other" and subcategory "Uncategorized".
+- Do not include any text outside JSON.

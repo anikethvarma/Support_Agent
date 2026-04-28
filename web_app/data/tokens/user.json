@@ -1,0 +1,18 @@
+{
+  "email": "20pa1a05a4@vishnu.edu.in",
+  "token": {
+    "token": "ya29.a0ATkoCc7lxcuYS1jK30_s73H2-b7hTRHEeJrk7zYwbZfCvnMEf9BBtQpqVl55UODgAMInebwvHIOe4odIuYLxz4Wbb-MfgtkFP5j_H_7BhNp9yy5dXgc-qivKryWm6oE2mIH4NHXIHmm0MIH_4aUIvFDv9yjhXXnbdOvLLmjHGO-g3V3oC5Ov3ozqCr2pGFnTBUNeIR4aCgYKAQsSARESFQHGX2MiLvaYsaSxSeJ7PqeE7XBgTw0206",
+    "refresh_token": "1//0gPl3R6e032p4CgYIARAAGBASNwF-L9IrD7fnnPvN6VWMjERId5-FPuDRpMHkxtlkgrO2kBOuYHR9CZ8BNaCog8JQNVb6aK4IoM0",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "client_id": "84013009648-of61t06q253j4ng1sc9sa57nqlsau3eg.apps.googleusercontent.com",
+    "client_secret": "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",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.modify",
+      "https://www.googleapis.com/auth/gmail.send"
+    ],
+    "universe_domain": "googleapis.com",
+    "account": "",
+    "expiry": "2026-03-19T07:36:37Z"
+  }
+}

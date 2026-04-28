@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h1>Inbox</h1>
+    <form method="get" action="/inbox" class="toolbar">
+      <input type="text" name="q" value="{{ query }}" placeholder="Gmail search query" />
+      <button class="button" type="submit">Search</button>
+    </form>
+    <form method="post" action="/process_unread" class="toolbar">
+      <button class="button secondary" type="submit">Process Unread</button>
+      <span class="muted">Auto-reply: {{ 'ON' if auto_reply else 'OFF' }}</span>
+    </form>
+  </section>
+
+  <section class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>From</th>
+          <th>Subject</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.from }}</td>
+            <td>{{ item.subject }}</td>
+            <td>{{ item.date }}</td>
+            <td>
+              {% if item.analysis %}
+                {{ item.analysis.category or 'Uncategorized' }}
+                {% if item.analysis.needs_review %}
+                  <span class="pill warning">Needs Review</span>
+                {% else %}
+                  <span class="pill">Resolved</span>
+                {% endif %}
+              {% else %}
+                <span class="muted">Not analyzed</span>
+              {% endif %}
+            </td>
+            <td>
+              <a class="button small" href="/message/{{ item.id }}">View</a>
+              <form method="post" action="/message/{{ item.id }}/analyze" class="inline">
+                <button class="button small secondary" type="submit">Analyze</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

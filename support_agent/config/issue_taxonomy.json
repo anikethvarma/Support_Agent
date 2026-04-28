@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "category": "Account & Access",
+      "subcategories": [
+        "Password reset",
+        "MFA/2FA",
+        "Account locked",
+        "Login issues",
+        "SSO/SAML",
+        "Email change"
+      ]
+    },
+    {
+      "category": "Billing & Payments",
+      "subcategories": [
+        "Invoice request",
+        "Payment failed",
+        "Refund request",
+        "Charge dispute",
+        "Plan change",
+        "Tax/VAT"
+      ]
+    },
+    {
+      "category": "Technical Issue",
+      "subcategories": [
+        "App crash",
+        "Error code",
+        "Integration failure",
+        "API error",
+        "Sync issue",
+        "Installation or upgrade"
+      ]
+    },
+    {
+      "category": "Performance & Reliability",
+      "subcategories": [
+        "Slow performance",
+        "Timeouts",
+        "Intermittent outage",
+        "Latency spikes"
+      ]
+    },
+    {
+      "category": "Data & Privacy",
+      "subcategories": [
+        "Data export",
+        "Data deletion",
+        "Data loss",
+        "Privacy request",
+        "Security concern"
+      ]
+    },
+    {
+      "category": "Product How-to",
+      "subcategories": [
+        "Onboarding",
+        "Feature usage",
+        "Best practices",
+        "Configuration help"
+      ]
+    },
+    {
+      "category": "Feature Request",
+      "subcategories": [
+        "New feature",
+        "Enhancement",
+        "Roadmap inquiry"
+      ]
+    },
+    {
+      "category": "Policy & Abuse",
+      "subcategories": [
+        "Terms violation",
+        "Abuse report",
+        "Spam",
+        "Legal notice"
+      ]
+    },
+    {
+      "category": "Other",
+      "subcategories": [
+        "General question",
+        "Unknown",
+        "Uncategorized"
+      ]
+    }
+  ]
+}

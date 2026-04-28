@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h1>Gmail Support Triage</h1>
+    <p>This app connects your Gmail inbox, runs the support agent, and drafts replies.</p>
+
+    {% if email %}
+      <div class="status">Connected as <strong>{{ email }}</strong></div>
+      <div class="actions">
+        <a class="button" href="/inbox">Open Inbox</a>
+        <form method="post" action="/disconnect" class="inline">
+          <button class="button secondary" type="submit">Disconnect</button>
+        </form>
+      </div>
+    {% else %}
+      <div class="status warning">Not connected</div>
+      <a class="button" href="/connect">Connect Gmail</a>
+    {% endif %}
+  </section>
+{% endblock %}

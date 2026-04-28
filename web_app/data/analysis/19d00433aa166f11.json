@@ -1,0 +1,177 @@
+{
+  "message_id": "19d00433aa166f11",
+  "created_at": "2026-03-19T06:38:06.262485Z",
+  "needs_review": true,
+  "reason": "low_confidence",
+  "category": "Other",
+  "analysis": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "issue_classification",
+      "conversation_summary",
+      "kb_solution",
+      "reply_draft",
+      "escalation_note"
+    ],
+    "properties": {
+      "issue_classification": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "subcategory",
+          "priority",
+          "sentiment",
+          "confidence"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "subcategory": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "neutral",
+              "negative"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "conversation_summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "summary",
+          "key_facts",
+          "customer_ask"
+        ],
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "key_facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customer_ask": {
+            "type": "string"
+          }
+        }
+      },
+      "kb_solution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "article_ids",
+          "titles",
+          "citations",
+          "resolution_steps"
+        ],
+        "properties": {
+          "article_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution_steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "reply_draft": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject",
+          "body",
+          "questions"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "escalation_note": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "needed",
+          "reason",
+          "severity",
+          "handoff_summary"
+        ],
+        "properties": {
+          "needed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "handoff_summary": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "reply_status": "analyzed",
+  "reply_status_at": "2026-03-19T06:38:06.262502Z"
+}

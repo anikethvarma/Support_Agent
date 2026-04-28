@@ -1,0 +1,235 @@
+{
+  "message_id": "19d0211e157e7f39",
+  "created_at": "2026-03-18T17:51:14.071331Z",
+  "needs_review": true,
+  "reason": "low_confidence",
+  "category": "Billing & Payments",
+  "analysis": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "issue_classification",
+      "conversation_summary",
+      "kb_solution",
+      "reply_draft",
+      "escalation_note"
+    ],
+    "properties": {
+      "issue_classification": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "subcategory",
+          "priority",
+          "sentiment",
+          "confidence"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "Billing & Payments"
+            ]
+          },
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "Refund request"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low"
+            ]
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "negative"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0
+          }
+        }
+      },
+      "conversation_summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "summary",
+          "key_facts",
+          "customer_ask"
+        ],
+        "properties": {
+          "summary": {
+            "type": "string",
+            "default": ""
+          },
+          "key_facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "customer_ask": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "kb_solution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "article_ids",
+          "titles",
+          "citations",
+          "resolution_steps"
+        ],
+        "properties": {
+          "article_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "default": []
+            },
+            "default": []
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "default": []
+            },
+            "default": []
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "default": []
+            },
+            "default": []
+          },
+          "resolution_steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "default": []
+            },
+            "default": []
+          }
+        }
+      },
+      "reply_draft": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject",
+          "body",
+          "questions"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "default": ""
+          },
+          "body": {
+            "type": "string",
+            "default": ""
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "default": []
+            },
+            "default": []
+          }
+        }
+      },
+      "escalation_note": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "needed",
+          "reason",
+          "severity",
+          "handoff_summary"
+        ],
+        "properties": {
+          "needed": {
+            "type": "boolean",
+            "default": false
+          },
+          "reason": {
+            "type": "string",
+            "default": ""
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "default": "none"
+          },
+          "handoff_summary": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    },
+    "issue_classification": {
+      "category": "Billing & Payments",
+      "subcategory": "Refund request",
+      "priority": "low",
+      "sentiment": "negative",
+      "confidence": 0
+    },
+    "conversation_summary": {
+      "summary": "Aniketh Varma has a refund on hold.",
+      "key_facts": [],
+      "customer_ask": "When can he expect it."
+    },
+    "kb_solution": {
+      "article_ids": [],
+      "titles": [],
+      "citations": [],
+      "resolution_steps": []
+    },
+    "reply_draft": {
+      "subject": "Refund Update: Your Case - #",
+      "body": "Dear Aniketh Varma,\n\nThank you for contacting our support team. Sorry to hear that you're having an issue with a refund.\n\nPlease be assured that we're here to help.\n\nWe can certainly assist you in resolving this issue.",
+      "questions": []
+    },
+    "company_support": {
+      "name": "Your Company",
+      "email": "support@yourcompany.com",
+      "hours": "Mon-Fri, 9:00 AM - 6:00 PM (local time)",
+      "SLA": "Within 1 business day",
+      "signature": "Best regards,\nYour Company Support Team\n"
+    },
+    "escalation_note": {
+      "needed": false,
+      "reason": "",
+      "severity": "none",
+      "handoff_summary": ""
+    }
+  },
+  "draft_id": "r287046367512737128",
+  "reply_status": "sent",
+  "reply_status_at": "2026-03-18T17:52:14.623974Z"
+}

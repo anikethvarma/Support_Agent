@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "levels": {
+    "urgent": {
+      "description": "Severe business impact, security, fraud, or outage. Immediate response.",
+      "target_first_response_hours": 1
+    },
+    "high": {
+      "description": "Major functionality blocked for one or more customers.",
+      "target_first_response_hours": 4
+    },
+    "medium": {
+      "description": "Partial degradation, workaround exists, or limited scope impact.",
+      "target_first_response_hours": 24
+    },
+    "low": {
+      "description": "General questions, cosmetic issues, or requests with no blocker.",
+      "target_first_response_hours": 72
+    }
+  },
+  "rules": [
+    {
+      "if_any": [
+        "security_incident",
+        "data_loss",
+        "payment_fraud",
+        "chargeback_dispute",
+        "legal_threat",
+        "widespread_outage",
+        "vip_blocked"
+      ],
+      "priority": "urgent"
+    },
+    {
+      "if_any": [
+        "account_lockout",
+        "service_down",
+        "billing_blocker",
+        "integration_down"
+      ],
+      "priority": "high"
+    },
+    {
+      "if_any": [
+        "degraded_performance",
+        "bug_no_workaround",
+        "intermittent_failure"
+      ],
+      "priority": "medium"
+    },
+    {
+      "default": "low"
+    }
+  ],
+  "modifiers": [
+    {
+      "if": "vip_customer",
+      "min_priority": "high"
+    },
+    {
+      "if": "sla_hours <= 1",
+      "priority": "urgent"
+    },
+    {
+      "if": "sla_hours <= 4",
+      "priority": "high"
+    },
+    {
+      "if": "sla_hours <= 24",
+      "priority": "medium"
+    }
+  ]
+}

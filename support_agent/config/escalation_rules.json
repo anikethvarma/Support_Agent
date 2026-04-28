@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "triggers": [
+    {
+      "key": "security_incident",
+      "severity": "critical",
+      "description": "Suspected breach, credential exposure, or privacy incident."
+    },
+    {
+      "key": "payment_fraud",
+      "severity": "high",
+      "description": "Fraudulent payment or chargeback dispute."
+    },
+    {
+      "key": "data_loss",
+      "severity": "critical",
+      "description": "Confirmed or suspected data loss or corruption."
+    },
+    {
+      "key": "account_lockout",
+      "severity": "high",
+      "description": "Customer cannot access account and is blocked."
+    },
+    {
+      "key": "widespread_outage",
+      "severity": "critical",
+      "description": "Service unavailable for many customers."
+    },
+    {
+      "key": "legal_threat",
+      "severity": "critical",
+      "description": "Legal or regulatory threat or complaint."
+    },
+    {
+      "key": "vip_blocked",
+      "severity": "high",
+      "description": "VIP or enterprise customer is blocked."
+    }
+  ],
+  "default_severity": "none"
+}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h1>Message</h1>
+    <div class="meta">
+      <div><strong>From:</strong> {{ from }}</div>
+      <div><strong>Subject:</strong> {{ subject }}</div>
+      <div><strong>Date:</strong> {{ date }}</div>
+    </div>
+    <pre class="message-body">{{ body }}</pre>
+
+    <div class="actions">
+      <form method="post" action="/message/{{ message_id }}/analyze" class="inline">
+        <button class="button" type="submit">Analyze</button>
+      </form>
+      {% if analysis and analysis.analysis and analysis.analysis.reply_draft and analysis.analysis.reply_draft.body %}
+        <form method="post" action="/message/{{ message_id }}/send" class="inline">
+          <button class="button secondary" type="submit">Send Reply</button>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Analysis</h2>
+    {% if analysis %}
+      <div class="status">
+        Category: <strong>{{ analysis.category }}</strong>
+        {% if analysis.needs_review %}
+          <span class="pill warning">Needs Review</span>
+        {% else %}
+          <span class="pill">Resolved</span>
+        {% endif %}
+        {% if analysis.reply_status %}
+          <span class="pill">Reply: {{ analysis.reply_status }}</span>
+        {% endif %}
+      </div>
+      {% if analysis.analysis and analysis.analysis.reply_draft %}
+        <div class="draft">
+          <h3>Draft Reply</h3>
+          <div><strong>Subject:</strong> {{ analysis.analysis.reply_draft.subject }}</div>
+          <pre class="message-body">{{ analysis.analysis.reply_draft.body }}</pre>
+        </div>
+      {% endif %}
+      <pre class="json">{{ analysis.analysis | tojson(indent=2) }}</pre>
+    {% else %}
+      <p class="muted">No analysis yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}
